@@ -1,5 +1,5 @@
 // 词芽只接管自己的目录。静态页面单独存入 IndexedDB，避免同域其他站点更新时误删缓存。
-const version='20261213a';
+const version='20261215a';
 const home=self.registration.scope;
 const entry=new URL('index.html',home).href;
 const dbName='ciya-offline:'+home;
@@ -46,3 +46,4 @@ self.addEventListener('message',event=>{
     event.waitUntil(saved().then(html=>port.postMessage(!!html)).catch(()=>port.postMessage(false)));
   }
 });
+
